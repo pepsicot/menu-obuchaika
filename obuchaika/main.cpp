@@ -8,11 +8,24 @@ int main() {
     std::setlocale(LC_ALL, "");
     
     AMerk::MenuItem study = { "1 - Изучать программирование", AMerk::study };
-    AMerk::MenuItem exit = {"0 - Пойти играть в футбол", AMerk::exit };
+    AMerk::MenuItem exit = { "0 - Пойти играть в футбол", AMerk::exit };
 
     AMerk::MenuItem* main_children[] = { &exit, &study };
     const int main_size = sizeof(main_children) / sizeof(main_children[0]);
 
+    AMerk::MenuItem study_languages = { "1 - Изучать языки программирования", AMerk::study_languages };
+    AMerk::MenuItem study_algorythms = { "2 - Алгоритмы и структуры", AMerk::study_algorythms };
+    AMerk::MenuItem study_other_tech = { "3 - Другие технологии", AMerk::study_other_tech };
+    AMerk::MenuItem study_go_back = { "4 - Выйти в главное меню", AMerk::study_go_back };
+
+    AMerk::MenuItem* study_children[] = {
+        &study_go_back,
+        &study_algorythms,
+        &study_languages,
+        &study_other_tech
+    };
+    const int study_size = sizeof(study_children) / sizeof(study_children[0]);
+    
     int user_input;
     do {
         std::cout << "Чем хотите заняться?" << std::endl;
